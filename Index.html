@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="FindIt – Virtual Lost & Found Board for schools and colonies." />
+  <title>FindIt – Virtual Lost &amp; Found Board</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- App CSS -->
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+<!-- ============================================================
+     TOP NAVIGATION
+     ============================================================ -->
+<nav class="navbar" role="navigation" aria-label="Main navigation">
+  <div class="navbar-brand">
+    <div class="brand-icon"><i class="fa-solid fa-magnifying-glass"></i></div>
+    Find<span>It</span>
+  </div>
+
+  <!-- Desktop nav -->
+  <ul class="navbar-nav">
+    <li>
+      <a class="nav-link" data-page="home" href="#" onclick="navigateTo('home');return false;">
+        <i class="fa-solid fa-house"></i> Home
+      </a>
+    </li>
+    <li>
+      <a class="nav-link" data-page="report" href="#" onclick="navigateTo('report');return false;">
+        <i class="fa-solid fa-plus-circle"></i> Report Item
+      </a>
+    </li>
+    <li>
+      <a class="nav-link" data-page="browse" href="#" onclick="navigateTo('browse');return false;">
+        <i class="fa-solid fa-list"></i> Browse Items
+      </a>
+    </li>
+    <li>
+      <a class="nav-link" data-page="returned" href="#" onclick="navigateTo('returned');return false;">
+        <i class="fa-solid fa-check-circle"></i> Returned
+      </a>
+    </li>
+  </ul>
+
+  <!-- Mobile hamburger -->
+  <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Mobile drawer -->
+<div class="mobile-nav-drawer" id="mobileDrawer">
+  <a class="nav-link" data-page="home" href="#" onclick="navigateTo('home');return false;">
+    <i class="fa-solid fa-house"></i> Home
+  </a>
+  <a class="nav-link" data-page="report" href="#" onclick="navigateTo('report');return false;">
+    <i class="fa-solid fa-plus-circle"></i> Report Item
+  </a>
+  <a class="nav-link" data-page="browse" href="#" onclick="navigateTo('browse');return false;">
+    <i class="fa-solid fa-list"></i> Browse Items
+  </a>
+  <a class="nav-link" data-page="returned" href="#" onclick="navigateTo('returned');return false;">
+    <i class="fa-solid fa-check-circle"></i> Returned
+  </a>
+</div>
+
+<!-- ============================================================
+     PAGE WRAPPER
+     ============================================================ -->
+<div class="page-wrapper">
+
+  <!-- ==========================================================
+       PAGE: HOME
+       ========================================================== -->
+  <div id="page-home" class="page">
+
+    <!-- Hero -->
+    <div class="hero">
+      <div class="hero-content">
+        <h1>Your School's Virtual<br><span>Lost &amp; Found Board</span></h1>
+        <p>Lost something? Found something? FindIt makes it easy to report, browse, and
+           reconnect belongings with their rightful owners — privately and quickly.</p>
+        <div class="hero-actions">
+          <button class="btn btn-white btn-lg" onclick="navigateTo('report')">
+            <i class="fa-solid fa-plus"></i> Report an Item
+          </button>
+          <button class="btn btn-outline-white btn-lg" onclick="navigateTo('browse')">
+            <i class="fa-solid fa-magnifying-glass"></i> Browse Listings
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Wave SVG -->
+    <svg class="hero-wave" viewBox="0 0 1440 48" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <path fill="currentColor" d="M0,32L60,26.7C120,21,240,11,360,10.7C480,11,600,21,720,26.7C840,32,960,32,1080,26.7C1200,21,1320,11,1380,5.3L1440,0L1440,48L1380,48C1320,48,1200,48,1080,48C960,48,840,48,720,48C600,48,480,48,360,48C240,48,120,48,60,48L0,48Z"/>
+    </svg>
+
+    <div class="main-content">
+
+      <!-- Stats -->
+      <div class="stats-strip">
+        <div class="stat-card stat-lost">
+          <div class="stat-number" id="statLost">0</div>
+          <div class="stat-label">Lost Items</div>
+        </div>
+        <div class="stat-card stat-found">
+          <div class="stat-number" id="statFound">0</div>
+          <div class="stat-label">Found Items</div>
+        </div>
+        <div class="stat-card stat-claimed">
+          <div class="stat-number" id="statClaimed">0</div>
+          <div class="stat-label">Claims</div>
+        </div>
+        <div class="stat-card stat-returned">
+          <div class="stat-number" id="statReturned">0</div>
+          <div class="stat-label">Returned</div>
+        </div>
+      </div>
+
+      <!-- How it works -->
+      <div class="how-section">
+        <h2 class="section-title">How FindIt Works</h2>
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-icon blue"><i class="fa-solid fa-file-pen"></i></div>
+            <h3>Report</h3>
+            <p>Post a lost or found item with a photo, location, and description in seconds.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-icon purple"><i class="fa-solid fa-magnifying-glass"></i></div>
+            <h3>Browse</h3>
+            <p>Search and filter the board by category, type, or keywords to find your item.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-icon green"><i class="fa-solid fa-hand-pointer"></i></div>
+            <h3>Claim</h3>
+            <p>Tap "This is Mine" on a found item and submit your claim. Contact stays private.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-icon cyan"><i class="fa-solid fa-rotate-left"></i></div>
+            <h3>Return</h3>
+            <p>Once returned, the item is marked done and archived in the Returned section.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent items -->
+      <div class="recent-section">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:10px;">
+          <h2 class="section-title" style="margin-bottom:0">Recent Listings</h2>
+          <button class="btn btn-secondary btn-sm" onclick="navigateTo('browse')">
+            <i class="fa-solid fa-arrow-right"></i> View All
+          </button>
+        </div>
+        <div class="cards-grid" id="recentItemsGrid">
+          <div class="spinner"></div>
+        </div>
+      </div>
+
+    </div><!-- /main-content -->
+  </div><!-- /page-home -->
+
+
+  <!-- ==========================================================
+       PAGE: REPORT ITEM
+       ========================================================== -->
+  <div id="page-report" class="page">
+    <div class="main-content">
+      <div class="page-header">
+        <h1><i class="fa-solid fa-plus-circle" style="color:var(--primary)"></i> Report an Item</h1>
+        <p>Fill in the details below. All reports are public except your contact information.</p>
+      </div>
+
+      <div class="form-card">
+        <form id="reportForm" novalidate>
+
+          <!-- Type Selection -->
+          <p class="form-section-title">Item Status</p>
+          <div class="type-toggle">
+            <button type="button" class="type-btn" data-type="lost">
+              <i class="fa-solid fa-circle-exclamation" style="color:var(--lost-color)"></i>
+              I Lost Something
+            </button>
+            <button type="button" class="type-btn" data-type="found">
+              <i class="fa-solid fa-circle-check" style="color:var(--found-color)"></i>
+              I Found Something
+            </button>
+          </div>
+
+          <!-- Item Details -->
+          <p class="form-section-title">Item Details</p>
+          <div class="form-grid">
+
+            <div class="form-group">
+              <label for="itemName">Item Name <span class="required">*</span></label>
+              <input type="text" id="itemName" class="form-control"
+                     placeholder="e.g. Black Samsung Earbuds" maxlength="80" autocomplete="off" />
+              <span class="error-msg"><i class="fa-solid fa-circle-exclamation"></i> </span>
+            </div>
+
+            <div class="form-group">
+              <label for="itemCategory">Category <span class="required">*</span></label>
+              <select id="itemCategory" class="form-control">
+                <option value="">— Select category —</option>
+                <option value="Electronics">Electronics</option>
+                <option value="Stationery">Stationery</option>
+                <option value="Accessories">Accessories</option>
+                <option value="ID Cards">ID Cards</option>
+                <option value="Bottles">Bottles</option>
+                <option value="Keys">Keys</option>
+                <option value="Other">Other</option>
+              </select>
+              <span class="error-msg"><i class="fa-solid fa-circle-exclamation"></i> </span>
+            </div>
+
+            <div class="form-group">
+              <label for="itemLocation">Location <span class="required">*</span></label>
+              <input type="text" id="itemLocation" class="form-control"
+                     placeholder="e.g. Library – 2nd Floor" maxlength="80" autocomplete="off" />
+              <span class="error-msg"><i class="fa-solid fa-circle-exclamation"></i> </span>
+            </div>
+
+            <div class="form-group">
+              <label for="itemDate">Date <span class="required">*</span></label>
+              <input type="date" id="itemDate" class="form-control" />
+              <span class="error-msg"><i class="fa-solid fa-circle-exclamation"></i> </span>
+            </div>
+
+            <div class="form-group full">
+              <label for="itemDescription">Description <span class="required">*</span></label>
+              <textarea id="itemDescription" class="form-control" rows="4"
+                        placeholder="Describe the item clearly — colour, markings, any unique features…" maxlength="500"></textarea>
+              <span class="error-msg"><i class="fa-solid fa-circle-exclamation"></i> </span>
+            </div>
+
+          </div>
+
+          <!-- Photo Upload -->
+          <p class="form-section-title">Photo <span style="font-weight:400;text-transform:none;letter-spacing:0;font-size:.82rem;color:var(--text-muted)">(optional)</span></p>
+          <div class="photo-upload-area" id="uploadArea">
+            <input type="file" id="photoInput" accept="image/*" aria-label="Upload photo" />
+            <div class="upload-icon"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+            <p class="upload-text">Click or drag &amp; drop an image here</p>
+            <p class="upload-hint">JPG, PNG, WEBP — max 5 MB</p>
+          </div>
+
+          <!-- Actions -->
+          <div class="form-actions">
+            <button type="button" class="btn btn-ghost" onclick="navigateTo('browse')">
+              Cancel
+            </button>
+            <button type="submit" class="btn btn-primary">
+              <i class="fa-solid fa-paper-plane"></i> Post Item
+            </button>
+          </div>
+
+        </form>
+      </div><!-- /form-card -->
+    </div><!-- /main-content -->
+  </div><!-- /page-report -->
+
+
+  <!-- ==========================================================
+       PAGE: BROWSE ITEMS
+       ========================================================== -->
+  <div id="page-browse" class="page">
+    <div class="main-content">
+      <div class="page-header">
+        <h1><i class="fa-solid fa-list" style="color:var(--primary)"></i> Browse Items</h1>
+        <p>Search and filter active lost &amp; found listings.</p>
+      </div>
+
+      <!-- Controls -->
+      <div class="browse-controls">
+        <!-- Search -->
+        <div class="search-wrap">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="search" id="browseSearch" class="search-input"
+                 placeholder="Search by name, location, description…" aria-label="Search items" />
+        </div>
+
+        <!-- Type filter -->
+        <div class="filter-group">
+          <span class="filter-label">Type</span>
+          <button class="filter-btn type-filter-btn active" data-type="all">All</button>
+          <button class="filter-btn type-filter-btn lost-filter" data-type="lost">
+            <i class="fa-solid fa-circle-exclamation"></i> Lost
+          </button>
+          <button class="filter-btn type-filter-btn found-filter" data-type="found">
+            <i class="fa-solid fa-circle-check"></i> Found
+          </button>
+        </div>
+
+        <!-- Category filter -->
+        <div class="filter-group">
+          <span class="filter-label">Category</span>
+          <select id="categoryFilter" class="filter-select" aria-label="Filter by category">
+            <option value="all">All Categories</option>
+            <option value="Electronics">Electronics</option>
+            <option value="Stationery">Stationery</option>
+            <option value="Accessories">Accessories</option>
+            <option value="ID Cards">ID Cards</option>
+            <option value="Bottles">Bottles</option>
+            <option value="Keys">Keys</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+      </div>
+
+      <p class="results-info" id="resultsInfo"></p>
+
+      <div class="cards-grid" id="browseGrid">
+        <div class="spinner"></div>
+      </div>
+    </div>
+  </div><!-- /page-browse -->
+
+
+  <!-- ==========================================================
+       PAGE: RETURNED ITEMS
+       ========================================================== -->
+  <div id="page-returned" class="page">
+    <div class="main-content">
+
+      <div class="returned-header">
+        <div class="returned-header-icon"><i class="fa-solid fa-check-circle"></i></div>
+        <div>
+          <h2>Returned Items</h2>
+          <p>
+            <span id="returnedCount">0</span> item(s) successfully reunited with their owners.
+            Great job, community! 🎉
+          </p>
+        </div>
+      </div>
+
+      <div class="cards-grid" id="returnedGrid">
+        <div class="spinner"></div>
+      </div>
+    </div>
+  </div><!-- /page-returned -->
+
+</div><!-- /page-wrapper -->
+
+
+<!-- ============================================================
+     MODALS
+     ============================================================ -->
+
+<!-- Claim Modal -->
+<div class="modal-overlay" id="claimModal" role="dialog" aria-modal="true" aria-labelledby="claimModalTitle">
+  <div class="modal">
+    <div class="modal-header">
+      <div>
+        <div class="modal-title" id="claimModalTitle">
+          <i class="fa-solid fa-hand-pointer" style="color:var(--primary)"></i>
+          Claim This Item
+        </div>
+        <div class="modal-subtitle">Tell us why this item belongs to you. Your contact stays private.</div>
+      </div>
+      <button class="modal-close" onclick="closeModal('claimModal')" aria-label="Close">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+    <div class="modal-body">
+
+      <!-- Item preview -->
+      <div class="modal-item-preview" id="claimItemPreview"></div>
+
+      <!-- Privacy notice -->
+      <div style="background:rgba(16,185,129,.07);border:1px solid rgba(16,185,129,.25);border-radius:var(--radius-sm);padding:10px 14px;margin-bottom:18px;font-size:.8rem;color:#065f46;display:flex;gap:8px;align-items:flex-start;">
+        <i class="fa-solid fa-shield-halved" style="margin-top:2px;color:#059669;flex-shrink:0;"></i>
+        <span><strong>Privacy protected.</strong> Your contact information will only be shared privately with the person who posted the found item. It will never appear publicly on the board.</span>
+      </div>
+
+      <form id="claimForm" novalidate>
+        <div class="form-group" style="margin-bottom:14px;">
+          <label for="claimerName">Your Name <span class="required">*</span></label>
+          <input type="text" id="claimerName" class="form-control" placeholder="Full name" maxlength="60" autocomplete="off" />
+          <span class="error-msg"><i class="fa-solid fa-circle-exclamation"></i> </span>
+        </div>
+
+        <div class="form-group" style="margin-bottom:14px;">
+          <label for="claimerReason">Why is this yours? <span class="required">*</span></label>
+          <textarea id="claimerReason" class="form-control" rows="4"
+            placeholder="Describe something specific about the item that only the owner would know — a scratch, a sticker, contents inside, etc." maxlength="400"></textarea>
+          <span class="error-msg"><i class="fa-solid fa-circle-exclamation"></i> </span>
+          <span class="form-hint">Be specific. Vague claims will not be considered.</span>
+        </div>
+
+        <div class="form-group">
+          <label for="claimerContact">Your Contact (private) <span class="required">*</span></label>
+          <input type="text" id="claimerContact" class="form-control"
+            placeholder="Phone number, email, or class & roll number" maxlength="80" autocomplete="off" />
+          <span class="error-msg"><i class="fa-solid fa-circle-exclamation"></i> </span>
+          <span class="form-hint">Only the finder sees this. Never shown publicly.</span>
+        </div>
+      </form>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('claimModal')">Cancel</button>
+      <button class="btn btn-primary" onclick="document.getElementById('claimForm').requestSubmit()">
+        <i class="fa-solid fa-paper-plane"></i> Submit Claim
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Claims View Modal -->
+<div class="modal-overlay" id="claimsViewModal" role="dialog" aria-modal="true" aria-labelledby="claimsViewTitle">
+  <div class="modal">
+    <div class="modal-header">
+      <div>
+        <div class="modal-title" id="claimsViewTitle">Item Claims</div>
+        <div class="modal-subtitle" id="claimsViewSubtitle"></div>
+      </div>
+      <button class="modal-close" onclick="closeModal('claimsViewModal')" aria-label="Close">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div style="background:rgba(79,70,229,.06);border:1px solid rgba(79,70,229,.2);border-radius:var(--radius-sm);padding:10px 14px;margin-bottom:16px;font-size:.8rem;color:var(--primary);display:flex;gap:8px;align-items:flex-start;">
+        <i class="fa-solid fa-eye-slash" style="margin-top:2px;flex-shrink:0;"></i>
+        <span>Contact information is only visible here and is never displayed on the public board.</span>
+      </div>
+      <div class="claim-list" id="claimsList"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('claimsViewModal')">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- Return Confirmation Modal -->
+<div class="modal-overlay" id="returnModal" role="dialog" aria-modal="true" aria-labelledby="returnModalTitle">
+  <div class="modal">
+    <div class="modal-header">
+      <div>
+        <div class="modal-title" id="returnModalTitle">
+          <i class="fa-solid fa-rotate-left" style="color:var(--success)"></i>
+          Mark as Returned
+        </div>
+        <div class="modal-subtitle">This will remove the item from the active board.</div>
+      </div>
+      <button class="modal-close" onclick="closeModal('returnModal')" aria-label="Close">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+    <div class="modal-body">
+      <p style="font-size:.9rem;color:var(--text-secondary);line-height:1.6;">
+        You are marking <strong id="returnItemName" style="color:var(--text-primary)"></strong>
+        as returned. It will be archived in the
+        <strong style="color:var(--text-primary)">Returned Items</strong> section.
+      </p>
+      <div style="background:rgba(16,185,129,.07);border:1px solid rgba(16,185,129,.25);border-radius:var(--radius-sm);padding:10px 14px;margin-top:14px;font-size:.82rem;color:#065f46;display:flex;gap:8px;">
+        <i class="fa-solid fa-circle-check" style="color:#059669;flex-shrink:0;margin-top:2px;"></i>
+        <span>This action marks a successful reunion. Thank you for using FindIt! 🎉</span>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('returnModal')">Cancel</button>
+      <button class="btn btn-success" id="confirmReturnBtn">
+        <i class="fa-solid fa-check"></i> Yes, Mark as Returned
+      </button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div class="site-footer__brand">
+      <div class="site-footer__logo">
+        <i class="fa-solid fa-magnifying-glass"></i>
+      </div>
+      <span class="site-footer__name">Find<span>It</span></span>
+    </div>
+
+    <div class="site-footer__divider"></div>
+
+    <div class="site-footer__credits">
+      <p class="site-footer__author">
+        <i class="fa-solid fa-code"></i>
+        Made by <strong>Daksh Padlak</strong>
+      </p>
+      <p class="site-footer__event">
+        <i class="fa-solid fa-trophy"></i>
+        NYPO 2026 &nbsp;·&nbsp; Junior Track
+      </p>
+    </div>
+  </div>
+</footer>
+
+<!-- ============================================================
+     TOAST CONTAINER
+     ============================================================ -->
+<div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="false"></div>
+
+
+<!-- ============================================================
+     SCRIPTS
+     ============================================================ -->
+<script src="js/data.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+</html>
